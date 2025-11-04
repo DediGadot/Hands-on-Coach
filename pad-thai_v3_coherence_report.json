@@ -1,0 +1,34 @@
+{
+  "overall_score": 43.5,
+  "transition_scores": [
+    {
+      "from_clip": 0,
+      "to_clip": 1,
+      "visual_similarity": 27.5,
+      "action_continuity": 37.8,
+      "temporal_flow": 86.6,
+      "overall": 43.5,
+      "issues": [
+        "Low visual similarity (27.5/100)",
+        "Poor action continuity (37.8/100)"
+      ],
+      "recommendations": [
+        "Clip 1: Maintain visual elements from clip 0",
+        "Clip 1: Ensure action continues from where clip 0 ended"
+      ]
+    }
+  ],
+  "global_issues": [],
+  "recommendations": [
+    "Regenerate clips for transitions: [0]",
+    "Clip 1: Maintain visual elements from clip 0",
+    "Clip 1: Ensure action continues from where clip 0 ended"
+  ],
+  "passed": false,
+  "num_clips": 2,
+  "thresholds": {
+    "visual": 60.0,
+    "action": 70.0,
+    "overall": 65.0
+  }
+}

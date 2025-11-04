@@ -45,6 +45,7 @@ from hands_on_coach.config_models import (
 
 # Import module implementations
 from hands_on_coach.video_generation.luma_client import LumaVideoGenerator
+from hands_on_coach.video_generation.fal_client import FalVideoGenerator
 from hands_on_coach.vlm_analysis.gemini_client import GeminiVLMAnalyzer
 from hands_on_coach.annotation.opencv_annotator import OpenCVAnnotator
 from hands_on_coach.utils.log_config import setup_logger
@@ -72,7 +73,7 @@ def generate(
         help="Output video file path",
     ),
     api: str = typer.Option(
-        "luma", "--api", "-a", help="Video generation API (luma, runway, veo)"
+        "luma", "--api", "-a", help="Video generation API (luma, runway, veo, fal)"
     ),
     resolution: str = typer.Option(
         "720p", "--resolution", "-r", help="Output video resolution (720p, 1080p)"
@@ -139,7 +140,11 @@ def generate(
                 "resolution": resolution,
                 "output_path": str(output),
                 "frame_rate": 24,
-                "api_key_env": "LUMA_API_KEY" if api == "luma" else "VIDEO_GEN_API_KEY",
+                "api_key_env": (
+                    "LUMA_API_KEY" if api == "luma"
+                    else "FAL_KEY" if api == "fal"
+                    else "VIDEO_GEN_API_KEY"
+                ),
                 # NEW: Prompt Engineering Parameters
                 "pov": pov,
                 "use_llm_prompts": use_llm,
@@ -155,6 +160,8 @@ def generate(
         # Select video generator
         if api == "luma":
             generator = LumaVideoGenerator(config_dict)
+        elif api == "fal":
+            generator = FalVideoGenerator(config_dict)
         elif api == "runway":
             logger.error("Runway generator not yet implemented")
             raise NotImplementedError(f"Video generator '{api}' not yet implemented")
@@ -491,6 +498,8 @@ def pipeline(
 
             if cfg.video_gen.api == "luma":
                 generator = LumaVideoGenerator(video_gen_config)
+            elif cfg.video_gen.api == "fal":
+                generator = FalVideoGenerator(video_gen_config)
             else:
                 logger.error(f"Video generator '{cfg.video_gen.api}' not implemented")
                 raise NotImplementedError(

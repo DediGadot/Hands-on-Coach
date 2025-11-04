@@ -24,6 +24,7 @@ dependencies = [
 
     # Video Generation APIs
     "lumaai>=0.2.0",
+    "fal-client>=0.8.0",
 
     # VLM APIs
     "google-generativeai>=0.3.0",

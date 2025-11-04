@@ -1,44 +1,46 @@
 {
   "environment": {
-    "setting": "Outdoor setting, likely a patio or deck, with wooden planks visible on the ground.",
-    "lighting": "Natural lighting, appearing bright and even.",
-    "atmosphere": "Neutral and practical, suggesting a focus on the task at hand."
+    "setting": "Indoor kitchen setting with white tiled walls and a window providing natural light. The focus is on the countertop area near the sink.",
+    "lighting": "Natural light coming from the window, creating a bright and airy atmosphere.",
+    "atmosphere": "Clean and organized, suggesting a domestic cooking environment."
   },
   "camera": {
-    "angle": "Third-person perspective, slightly angled downwards.",
+    "angle": "First-person POV, positioned low and close to the cutting board.",
     "movement": "Static, no camera movement.",
-    "framing": "Medium shot, focusing on the rear wheel and chain area of the bicycle."
+    "framing": "Close-up, focusing on the cutting board and the hands preparing the vegetables."
   },
   "objects": {
     "primary": [
-      "bicycle",
-      "chain",
-      "rear wheel",
-      "chainring",
-      "hands"
+      "Yellow bell pepper",
+      "Red bell pepper",
+      "Green bell pepper",
+      "Onion",
+      "Carrots",
+      "Knife",
+      "Cutting board"
     ],
     "secondary": [
-      "kickstand",
-      "rear fender",
-      "spokes",
-      "wooden planks",
-      "blue frame accents",
-      "orange reflector"
+      "Sink",
+      "Window",
+      "Coffee maker",
+      "Blender",
+      "Pan",
+      "Electrical outlets"
     ],
-    "descriptive_details": "The bicycle is black with blue accents. The chain appears slightly rusty. The chainring is black with a circular guard. The rear tire is black and knobby. The reflector is orange and rectangular."
+    "descriptive_details": "The cutting board is wooden with visible grain. The bell peppers are brightly colored. The knife has a black handle. The sink is stainless steel."
   },
   "action": {
-    "current_state": "A person is using their hands to manipulate the bicycle chain around the chainring.",
-    "ending_state": "The chain is positioned around the chainring, and the person is still holding it in place.",
-    "progress": "This is the first step in the process of fixing or adjusting the bicycle chain."
+    "current_state": "Two people are chopping vegetables (bell peppers and carrots) on a wooden cutting board.",
+    "ending_state": "Vegetables are chopped and arranged on the cutting board. One person moves the knife towards the sink.",
+    "progress": "Beginning of the cooking process, specifically the vegetable preparation stage."
   },
   "visual_anchors": [
-    "Black bicycle frame with blue accents",
-    "Rusty-looking chain",
-    "Black chainring with circular guard",
-    "Orange reflector on the rear wheel",
-    "Wooden planks on the ground",
-    "Position of the kickstand",
-    "Black rear tire with knobby tread"
+    "Wooden cutting board with visible grain",
+    "Assortment of colorful bell peppers (red, yellow, green)",
+    "Chopped carrots in round slices",
+    "Stainless steel sink in the background",
+    "Black-handled knife",
+    "Window with natural light",
+    "White tiled walls"
   ]
 }

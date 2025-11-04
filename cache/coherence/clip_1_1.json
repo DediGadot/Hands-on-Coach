@@ -1,43 +1,46 @@
 {
   "environment": {
-    "setting": "Outdoor setting, likely a paved area or driveway. The ground is a light beige color.",
-    "lighting": "Natural daylight, appears to be slightly overcast or diffused sunlight.",
-    "atmosphere": "Neutral, instructional"
+    "setting": "Indoor kitchen setting with white subway tile backsplash, wooden countertops, and a window providing natural light. A dining area is visible through a doorway.",
+    "lighting": "Natural light from the window, supplemented by overhead lighting. The light is bright and relatively even.",
+    "atmosphere": "Clean and organized, suggesting a domestic cooking environment."
   },
   "camera": {
-    "angle": "Slightly angled, side view of the rear of the bicycle.",
-    "movement": "Static, no camera movement.",
-    "framing": "Medium shot, focusing on the rear wheel, cassette, chain, and derailleur."
+    "angle": "First-person POV, looking down at the countertop and cooking area.",
+    "movement": "Slight movements as the person interacts with the food and pan.",
+    "framing": "Medium shot, focusing on the countertop area with the cutting board, vegetables, and frying pan."
   },
   "objects": {
     "primary": [
-      "Bicycle",
-      "Rear wheel",
-      "Cassette",
-      "Chain",
-      "Derailleur",
-      "Hands"
+      "Cutting board",
+      "Diced red pepper",
+      "Diced orange pepper",
+      "Diced green pepper",
+      "Frying pan",
+      "Induction cooktop",
+      "Leeks"
     ],
     "secondary": [
-      "Pedals",
-      "Bicycle frame",
-      "Tire",
-      "Spokes"
+      "Rice cooker",
+      "Paper towel roll",
+      "Mortar and pestle",
+      "Window",
+      "White door",
+      "Dining table and chairs"
     ],
-    "descriptive_details": "The bicycle is blue with silver and black accents. The chain is silver and appears slightly dirty. The derailleur is black and blue. The cassette is silver and black. The person's hands have a reddish-brown bracelet on the left wrist."
+    "descriptive_details": "The frying pan has a red handle. The induction cooktop is black. The cutting board is wooden. The peppers are brightly colored. The leeks are on a white plate."
   },
   "action": {
-    "current_state": "A person is using their hands to manipulate the bicycle chain around the cassette.",
-    "ending_state": "The person has finished manipulating the chain around the cassette.",
-    "progress": "Middle of the task, demonstrating how to adjust the chain."
+    "current_state": "The person is transferring the diced peppers from the cutting board into the frying pan with oil.",
+    "ending_state": "The diced peppers are in the frying pan on the cooktop, starting to cook.",
+    "progress": "Second step in the overall task sequence, following the chopping of the vegetables."
   },
   "visual_anchors": [
-    "Blue bicycle frame",
-    "Silver cassette",
-    "Black tire",
-    "Silver chain",
-    "Blue and black derailleur",
-    "Reddish-brown bracelet on wrist",
-    "Beige ground"
+    "White subway tile backsplash",
+    "Red-handled frying pan on black cooktop",
+    "Diced peppers in the pan",
+    "Leeks on white plate",
+    "Wooden countertop",
+    "Rice cooker",
+    "Window with plant"
   ]
 }

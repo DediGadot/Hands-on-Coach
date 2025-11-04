@@ -1,0 +1,45 @@
+# Cooking Tutorial Using fal.ai WAN 2.5
+# Example: Making pasta from scratch demonstration
+
+defaults:
+  - /pipeline
+  - video_gen: fal
+  - vlm: gemini
+  - annotation: opencv
+
+use_case:
+  name: "fal_cooking"
+  category: "cooking"
+  description: "Pasta making tutorial using fal.ai WAN 2.5 video generation"
+  expected_duration: 30
+
+video_gen:
+  api: "fal"
+  prompt: "A person making fresh pasta from scratch, showing each step from mixing flour and eggs to rolling and cutting the dough, first-person POV with hands visible"
+  length: 30
+  resolution: "1080p"
+  api_key_env: "FAL_KEY"
+
+  # Prompt engineering settings (shared between all providers)
+  pov: "first-person"
+  use_llm_prompts: true
+  lighting: "warm kitchen lighting"
+  mood: "calm and instructional"
+
+  # fal.ai specific settings
+  fal:
+    clip_duration: 10  # Use 10s clips for best quality
+
+vlm:
+  instruction_format: "per_second"
+  include_regions: true
+
+annotation:
+  highlight_style: "bounding_box"
+  colors:
+    step_1: "#FF6B35"  # Making dough well
+    step_2: "#F7931E"  # Mixing ingredients
+    step_3: "#FDC830"  # Kneading dough
+    step_4: "#4ECDC4"  # Rolling out pasta
+    step_5: "#1A535C"  # Cutting shapes
+    default: "#FFFFFF"

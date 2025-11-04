@@ -43,7 +43,7 @@ class VideoGenConfig(BaseModel):
     Configuration for video generation.
 
     Attributes:
-        api: Video generation API provider (luma, runway, veo)
+        api: Video generation API provider (luma, runway, veo, fal)
         prompt: Text prompt describing the instructional video
         length: Target video length in seconds (5-120)
         resolution: Output video resolution (720p or 1080p)
@@ -52,7 +52,7 @@ class VideoGenConfig(BaseModel):
         api_key_env: Environment variable name for API key
     """
 
-    api: Literal["luma", "runway", "veo"] = Field(
+    api: Literal["luma", "runway", "veo", "fal"] = Field(
         default="luma",
         description="Video generation API provider"
     )

@@ -86,12 +86,22 @@ EXAMPLE OUTPUT:
   "clip_4": "camera: close-up detail, First-person POV: hands connecting master link on new chain and testing tension by rotating pedals, final step of repair, satisfaction of completed work"
 }
 
+CRITICAL TEMPORAL PROGRESSION RULES:
+- BREAK DOWN the task into DISTINCT PHYSICAL STEPS (e.g., "chopping" → "throwing into pan" → "stirring")
+- Each clip must show a DIFFERENT action that happens AFTER the previous one
+- For cooking: separate prep steps (chopping) from cooking steps (adding to heat) from finishing steps (plating)
+- For assembly: separate layout steps from connection steps from testing steps
+- NEVER use vague progression like "continuing the action" - specify WHAT ACTION is happening
+- Think: "What specific thing do the hands do in THIS step that's different from the last?"
+- Example progression: "chopping vegetables" → "hands tossing chopped vegetables into hot wok" → "hands stirring ingredients with spatula"
+
 IMPORTANT:
 - NEVER repeat the same action across clips
 - ALWAYS maintain first-person perspective
 - EACH clip must show progression from previous
 - USE specific camera motions (not generic "showing")
 - INCLUDE environmental details for immersion
+- EMPHASIZE the specific action difference in each clip
 """
 
 # Cache directory

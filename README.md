@@ -12,7 +12,7 @@ A modular, production-ready pipeline that combines cutting-edge AI video generat
 
 Hands-On Coach automates the creation of instructional videos in three stages:
 
-1. **🎬 Generate**: Create realistic 30+ second videos from text prompts using Luma AI, Runway, or Google Veo
+1. **🎬 Generate**: Create realistic 30+ second videos from text prompts using Luma AI, fal.ai WAN 2.5, Runway, or Google Veo
    - **NEW**: GPT-4o-powered prompt engineering for intelligent, sequential 1st-person POV videos
 2. **🔍 Analyze**: Extract timestamped instructions with spatial regions using Gemini 2.0 Flash or Claude 3.5 Sonnet
 3. **🎨 Annotate**: Add color-coded highlights and text overlays synchronized to instructions using OpenCV or SAM 2
@@ -66,7 +66,7 @@ Hands-On Coach automates the creation of instructional videos in three stages:
   # Windows
   # Download from: https://ffmpeg.org/download.html
   ```
-- **API Keys** - At minimum: Luma AI and Google Gemini (see [Getting API Keys](#getting-api-keys))
+- **API Keys** - At minimum: Luma AI (or fal.ai) and Google Gemini (see [Getting API Keys](#getting-api-keys))
 
 ### Setup
 
@@ -92,12 +92,22 @@ uv run python -m hands_on_coach --help
 
 ### Getting API Keys
 
-#### Required (Minimum Setup)
-1. **Luma AI** (Video Generation)
+#### Required (Minimum Setup - Choose One Video Generator)
+**Option A: Luma AI** (Video Generation - Recommended for quality)
    - Sign up at: https://lumalabs.ai/
    - Get API key from your dashboard
    - Cost: ~$0.20-$0.40 per 8-second clip
    - Add to `.env`: `LUMA_API_KEY=your_key_here`
+
+**Option B: fal.ai WAN 2.5** (Video Generation - Budget-friendly alternative)
+   - Sign up at: https://fal.ai/
+   - Get API key from your dashboard
+   - Cost: ~$0.10-$0.30 per clip (5-10 seconds)
+   - Supports 480p, 720p, 1080p resolutions
+   - Add to `.env`: `FAL_KEY=your_key_here`
+   - Usage: Add `--api fal` to generate commands
+
+**Required for All Setups:**
 
 2. **Google Gemini** (VLM Analysis)
    - Get free API key at: https://makersuite.google.com/app/apikey
@@ -144,10 +154,17 @@ This will:
 Run each stage independently for more control:
 
 ```bash
-# Step 1: Generate video
+# Step 1: Generate video (with Luma AI - default)
 uv run python -m hands_on_coach generate \
   --prompt "Person fixing bicycle chain step by step" \
   --length 30 \
+  --output bike_repair.mp4
+
+# OR use fal.ai WAN 2.5 (budget-friendly alternative)
+uv run python -m hands_on_coach generate \
+  --prompt "Person fixing bicycle chain step by step" \
+  --length 30 \
+  --api fal \
   --output bike_repair.mp4
 
 # Step 2: Analyze video
