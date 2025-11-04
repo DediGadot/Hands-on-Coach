@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "setting": "Outdoor setting, likely a patio or deck, with wooden planks visible on the ground.",
+    "lighting": "Natural lighting, appearing bright and even.",
+    "atmosphere": "Neutral and practical, suggesting a focus on the task at hand."
+  },
+  "camera": {
+    "angle": "Third-person perspective, slightly angled downwards.",
+    "movement": "Static, no camera movement.",
+    "framing": "Medium shot, focusing on the rear wheel and chain area of the bicycle."
+  },
+  "objects": {
+    "primary": [
+      "bicycle",
+      "chain",
+      "rear wheel",
+      "chainring",
+      "hands"
+    ],
+    "secondary": [
+      "kickstand",
+      "rear fender",
+      "spokes",
+      "wooden planks",
+      "blue frame accents",
+      "orange reflector"
+    ],
+    "descriptive_details": "The bicycle is black with blue accents. The chain appears slightly rusty. The chainring is black with a circular guard. The rear tire is black and knobby. The reflector is orange and rectangular."
+  },
+  "action": {
+    "current_state": "A person is using their hands to manipulate the bicycle chain around the chainring.",
+    "ending_state": "The chain is positioned around the chainring, and the person is still holding it in place.",
+    "progress": "This is the first step in the process of fixing or adjusting the bicycle chain."
+  },
+  "visual_anchors": [
+    "Black bicycle frame with blue accents",
+    "Rusty-looking chain",
+    "Black chainring with circular guard",
+    "Orange reflector on the rear wheel",
+    "Wooden planks on the ground",
+    "Position of the kickstand",
+    "Black rear tire with knobby tread"
+  ]
+}

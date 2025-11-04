@@ -1,0 +1,22 @@
+# Main Pipeline Configuration
+# This file defines the default configuration for the Hands-On Coach pipeline
+# Provider-specific configs are in subdirectories (video_gen/, vlm/, annotation/)
+
+defaults:
+  - video_gen: luma
+  - vlm: gemini
+  - annotation: opencv
+  - _self_
+
+use_case:
+  name: "default"
+  category: "repair"
+  description: "Default instructional video"
+  expected_duration: 30
+
+# Output directory for all generated files
+output_dir: "output"
+
+# Logging configuration
+log_level: "INFO"
+log_file: "logs/pipeline.log"

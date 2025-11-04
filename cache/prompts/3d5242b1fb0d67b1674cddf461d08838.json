@@ -1,0 +1,10 @@
+{
+  "task": "tying shoelaces",
+  "num_clips": 2,
+  "pov": "first-person",
+  "prompts": [
+    "camera: dolly forward, First-person POV: hands reaching down to untie and loosen shoelaces of a sneaker, sitting on a park bench, morning sunlight filtering through trees, beginning the process of tying shoelaces",
+    "camera: slow zoom in, First-person POV: hands skillfully creating loops and tying the shoelaces into a neat bow, focus on the precise movements of fingers, park setting with gentle rustling of leaves, final step of securely tying the shoelaces"
+  ],
+  "timestamp": "2025-11-04T13:33:42.247930"
+}

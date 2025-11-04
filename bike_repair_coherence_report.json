@@ -1,0 +1,59 @@
+{
+  "overall_score": 38.5,
+  "transition_scores": [
+    {
+      "from_clip": 0,
+      "to_clip": 1,
+      "visual_similarity": 22.4,
+      "action_continuity": 25.1,
+      "temporal_flow": 81.9,
+      "overall": 35.4,
+      "issues": [
+        "Low visual similarity (22.4/100)",
+        "Poor action continuity (25.1/100)"
+      ],
+      "recommendations": [
+        "Clip 1: Maintain visual elements from clip 0",
+        "Clip 1: Ensure action continues from where clip 0 ended"
+      ]
+    },
+    {
+      "from_clip": 1,
+      "to_clip": 2,
+      "visual_similarity": 17.4,
+      "action_continuity": 42.0,
+      "temporal_flow": 88.7,
+      "overall": 41.5,
+      "issues": [
+        "Low visual similarity (17.4/100)",
+        "Poor action continuity (42.0/100)"
+      ],
+      "recommendations": [
+        "Clip 2: Maintain visual elements from clip 1",
+        "Clip 2: Ensure action continues from where clip 1 ended"
+      ]
+    }
+  ],
+  "global_issues": [
+    "Environment changes too frequently across clips",
+    "Lighting conditions vary significantly across clips",
+    "Camera POV changes too frequently"
+  ],
+  "recommendations": [
+    "Specify consistent environment in all prompts (e.g., 'outdoor park', 'workshop')",
+    "Maintain consistent lighting description (e.g., 'natural daylight')",
+    "Keep camera perspective consistent (e.g., 'first-person POV')",
+    "Regenerate clips for transitions: [0, 1]",
+    "Clip 1: Maintain visual elements from clip 0",
+    "Clip 1: Ensure action continues from where clip 0 ended",
+    "Clip 2: Maintain visual elements from clip 1",
+    "Clip 2: Ensure action continues from where clip 1 ended"
+  ],
+  "passed": false,
+  "num_clips": 3,
+  "thresholds": {
+    "visual": 60.0,
+    "action": 70.0,
+    "overall": 65.0
+  }
+}

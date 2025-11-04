@@ -1,0 +1,9 @@
+{
+  "task": "person fixing bicycle chain step by step",
+  "num_clips": 1,
+  "pov": "first-person",
+  "prompts": [
+    "camera: establishing dolly forward, First-person POV: hands reaching toward bicycle rear wheel with chain visible at derailleur, garage workshop with tools on bench, soft morning light, beginning chain repair"
+  ],
+  "timestamp": "2025-11-04T14:27:50.724994"
+}

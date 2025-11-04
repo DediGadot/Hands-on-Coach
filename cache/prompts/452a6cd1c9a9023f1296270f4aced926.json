@@ -1,0 +1,9 @@
+{
+  "task": "person opening a car door and getting in",
+  "num_clips": 1,
+  "pov": "first-person",
+  "prompts": [
+    "camera: dolly forward, First-person POV: hand reaching toward car door handle and pulling it open, sleek car exterior with city background, early evening light, beginning entry into the vehicle"
+  ],
+  "timestamp": "2025-11-04T14:16:28.206218"
+}

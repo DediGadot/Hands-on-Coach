@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "setting": "Outdoor setting, likely a paved area or driveway. The ground is a light beige color.",
+    "lighting": "Natural daylight, appears to be slightly overcast or diffused sunlight.",
+    "atmosphere": "Neutral, instructional"
+  },
+  "camera": {
+    "angle": "Slightly angled, side view of the rear of the bicycle.",
+    "movement": "Static, no camera movement.",
+    "framing": "Medium shot, focusing on the rear wheel, cassette, chain, and derailleur."
+  },
+  "objects": {
+    "primary": [
+      "Bicycle",
+      "Rear wheel",
+      "Cassette",
+      "Chain",
+      "Derailleur",
+      "Hands"
+    ],
+    "secondary": [
+      "Pedals",
+      "Bicycle frame",
+      "Tire",
+      "Spokes"
+    ],
+    "descriptive_details": "The bicycle is blue with silver and black accents. The chain is silver and appears slightly dirty. The derailleur is black and blue. The cassette is silver and black. The person's hands have a reddish-brown bracelet on the left wrist."
+  },
+  "action": {
+    "current_state": "A person is using their hands to manipulate the bicycle chain around the cassette.",
+    "ending_state": "The person has finished manipulating the chain around the cassette.",
+    "progress": "Middle of the task, demonstrating how to adjust the chain."
+  },
+  "visual_anchors": [
+    "Blue bicycle frame",
+    "Silver cassette",
+    "Black tire",
+    "Silver chain",
+    "Blue and black derailleur",
+    "Reddish-brown bracelet on wrist",
+    "Beige ground"
+  ]
+}

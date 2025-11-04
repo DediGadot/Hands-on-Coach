@@ -1,0 +1,21 @@
+# Claude 3.5 Sonnet VLM Configuration (Placeholder)
+# Implementation: Phase 9 (Optional Enhancements)
+# Documentation: https://docs.anthropic.com/
+
+api: "claude"
+model: "claude-3-5-sonnet-20241022"
+analysis_frame_rate: 2
+instruction_format: "per_step"
+include_regions: true
+output_path: "${output_dir}/instructions.json"
+api_key_env: "ANTHROPIC_API_KEY"
+
+# Claude-specific settings
+claude:
+  max_tokens: 4096
+  temperature: 0.2
+  # Claude doesn't support native video - requires frame extraction
+  native_video: false
+  # Use batch API for cost optimization
+  use_batch: true
+  batch_wait_time: 3600  # 1 hour

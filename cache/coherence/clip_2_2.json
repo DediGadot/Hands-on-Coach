@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "setting": "Indoor workshop or garage setting, with a wooden workbench and tools visible.",
+    "lighting": "Artificial lighting, appears bright and even.",
+    "atmosphere": "Practical, focused on repair and maintenance."
+  },
+  "camera": {
+    "angle": "Side view, slightly angled upwards towards the bicycle.",
+    "movement": "Static shot.",
+    "framing": "Medium close-up, focusing on the rear wheel and derailleur area of the bicycle."
+  },
+  "objects": {
+    "primary": [
+      "Bicycle",
+      "Rear wheel",
+      "Chain",
+      "Cassette",
+      "Derailleur",
+      "Hand"
+    ],
+    "secondary": [
+      "Workbench",
+      "Tools (screwdriver, wrench, power tool)",
+      "Bicycle stand",
+      "Wooden background"
+    ],
+    "descriptive_details": "The bicycle is black and gray with white accents. The tire is black with white lettering. The screwdriver has an orange handle. The workbench is made of light-colored wood."
+  },
+  "action": {
+    "current_state": "A person is manipulating the chain and derailleur of a bicycle, likely adjusting or repairing it.",
+    "ending_state": "The person is still manipulating the chain and derailleur.",
+    "progress": "Early stage of the repair process, likely inspecting or preparing to adjust the chain."
+  },
+  "visual_anchors": [
+    "Black and gray bicycle frame",
+    "Black tire with white lettering",
+    "Orange-handled screwdriver on the workbench",
+    "Position of the chain on the cassette",
+    "Wooden workbench surface",
+    "Derailleur position relative to the cassette",
+    "Hand interacting with the chain"
+  ]
+}

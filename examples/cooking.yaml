@@ -1,0 +1,32 @@
+# Cooking Use Case Configuration
+# Example: Making fresh pasta from scratch
+
+defaults:
+  - /pipeline
+  - video_gen: luma
+  - vlm: gemini
+  - annotation: opencv
+
+use_case:
+  name: "cooking_pasta"
+  category: "cooking"
+  description: "Making fresh pasta from scratch"
+  expected_duration: 40
+
+video_gen:
+  prompt: "A person making fresh pasta from scratch, showing mixing flour and eggs, kneading dough, rolling it out, and cutting into noodles"
+  length: 40
+  resolution: "1080p"
+
+vlm:
+  instruction_format: "per_step"
+  include_regions: true
+
+annotation:
+  highlight_style: "mask"  # Better for food
+  opacity: 0.5
+  colors:
+    step_1: "#FF6B6B"  # Mixing ingredients
+    step_2: "#4ECDC4"  # Kneading dough
+    step_3: "#45B7D1"  # Rolling dough
+    step_4: "#FFA07A"  # Cutting pasta

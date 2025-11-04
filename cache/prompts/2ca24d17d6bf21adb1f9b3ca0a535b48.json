@@ -1,0 +1,12 @@
+{
+  "task": "person fixing bicycle chain step by step",
+  "num_clips": 4,
+  "pov": "first-person",
+  "prompts": [
+    "camera: dolly forward, First-person POV: hands inspecting bicycle chain and derailleur for damage, outdoor setting with grass and sunlight, soft afternoon light, beginning chain inspection",
+    "camera: slow zoom in, First-person POV: hands using a wrench to loosen the rear wheel axle nuts, focusing on the wheel and chain area, continuing with careful process, natural daylight",
+    "camera: pan right, First-person POV: hands removing the old chain from the derailleur and pulling it through the cassette, building on previous removal step, surrounding trees casting gentle shadows",
+    "camera: tilt down, First-person POV: hands applying lubricant to the newly installed chain and rotating the pedals to test movement, final step of maintenance, warm late afternoon glow"
+  ],
+  "timestamp": "2025-11-04T13:47:50.212059"
+}

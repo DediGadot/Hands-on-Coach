@@ -1,0 +1,28 @@
+# OpenCV + MoviePy Video Annotation Configuration
+# Documentation: https://docs.opencv.org/ | https://zulko.github.io/moviepy/
+
+method: "opencv"
+highlight_style: "bounding_box"
+colors:
+  step_1: "#FF0000"  # Red
+  step_2: "#00FF00"  # Green
+  step_3: "#0000FF"  # Blue
+  step_4: "#FFFF00"  # Yellow
+  step_5: "#FF00FF"  # Magenta
+  default: "#FFFFFF"  # White
+text_overlay: true
+text_position: "bottom"
+text_size: 24
+opacity: 0.7
+output_path: "${output_dir}/annotated_video.mp4"
+
+# OpenCV-specific settings
+opencv:
+  line_thickness: 3
+  font: "FONT_HERSHEY_SIMPLEX"
+  text_color: "#FFFFFF"
+  text_background: "#000000"
+  text_padding: 10
+  # Video codec settings
+  codec: "mp4v"
+  quality: "high"

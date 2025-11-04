@@ -1,0 +1,31 @@
+# Bike Repair Use Case Configuration
+# Example: Bicycle chain repair and maintenance tutorial
+
+defaults:
+  - /pipeline
+  - video_gen: luma
+  - vlm: gemini
+  - annotation: opencv
+
+use_case:
+  name: "bike_repair"
+  category: "repair"
+  description: "Bicycle chain repair and maintenance tutorial"
+  expected_duration: 35
+
+video_gen:
+  prompt: "A person carefully removing and replacing a bicycle chain, showing each step clearly with close-up shots of hands, chain, and derailleur"
+  length: 35
+  resolution: "1080p"
+
+vlm:
+  instruction_format: "per_step"
+  include_regions: true
+
+annotation:
+  highlight_style: "bounding_box"
+  colors:
+    step_1: "#FF0000"  # Removing old chain
+    step_2: "#00FF00"  # Cleaning components
+    step_3: "#0000FF"  # Installing new chain
+    step_4: "#FFFF00"  # Testing and adjustment

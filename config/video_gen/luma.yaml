@@ -1,0 +1,21 @@
+# Luma AI Dream Machine Video Generation Configuration
+# Documentation: https://docs.lumalabs.ai/
+
+api: "luma"
+prompt: "A person fixing a bicycle chain step by step"
+length: 30
+resolution: "720p"
+frame_rate: 24
+output_path: "${output_dir}/generated_video.mp4"
+api_key_env: "LUMA_API_KEY"
+
+# Luma-specific settings
+luma:
+  model: "ray-2"  # Options: "ray-1-6", "ray-2" (recommended), "ray-flash-2" (fast)
+  aspect_ratio: "16:9"
+  loop: false
+  keyframes:
+    frame0:
+      type: "generation"
+  # Each clip is ~8 seconds, pipeline will stitch multiple clips for longer videos
+  clip_duration: 8

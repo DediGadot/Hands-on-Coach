@@ -1,0 +1,34 @@
+# Assembly Use Case Configuration
+# Example: Furniture assembly tutorial
+
+defaults:
+  - /pipeline
+  - video_gen: luma
+  - vlm: gemini
+  - annotation: opencv
+
+use_case:
+  name: "furniture_assembly"
+  category: "assembly"
+  description: "Step-by-step furniture assembly demonstration"
+  expected_duration: 45
+
+video_gen:
+  prompt: "A person assembling furniture piece by piece, showing component identification, tool usage, and assembly sequence with clear hand movements"
+  length: 45
+  resolution: "1080p"
+
+vlm:
+  instruction_format: "per_step"
+  include_regions: true
+
+annotation:
+  highlight_style: "bounding_box"
+  text_overlay: true
+  text_position: "bottom"
+  colors:
+    step_1: "#FF4500"  # Part identification
+    step_2: "#32CD32"  # Tool preparation
+    step_3: "#1E90FF"  # Assembly step 1
+    step_4: "#FFD700"  # Assembly step 2
+    step_5: "#FF69B4"  # Final checks

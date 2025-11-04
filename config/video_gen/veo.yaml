@@ -1,0 +1,17 @@
+# Google Veo 3.1 Video Generation Configuration (Placeholder)
+# Implementation: Phase 9 (Optional Enhancements)
+# Documentation: https://cloud.google.com/vertex-ai/docs/generative-ai/video/overview
+
+api: "veo"
+prompt: "A detailed demonstration of a step-by-step procedure"
+length: 30
+resolution: "1080p"
+frame_rate: 30
+output_path: "${output_dir}/generated_video.mp4"
+api_key_env: "GOOGLE_CLOUD_PROJECT"
+
+# Veo-specific settings
+veo:
+  model: "veo-3.1"
+  quality: "high"
+  style: "realistic"

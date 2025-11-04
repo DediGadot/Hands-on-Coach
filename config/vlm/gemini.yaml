@@ -1,0 +1,22 @@
+# Google Gemini 2.0 Flash VLM Configuration
+# Documentation: https://ai.google.dev/gemini-api/docs
+
+api: "gemini"
+model: "gemini-2.0-flash-exp"
+analysis_frame_rate: 1
+instruction_format: "per_second"
+include_regions: true
+output_path: "${output_dir}/instructions.json"
+api_key_env: "GEMINI_API_KEY"
+
+# Gemini-specific settings
+gemini:
+  temperature: 0.3
+  max_output_tokens: 8192
+  safety_settings:
+    HARM_CATEGORY_HARASSMENT: "BLOCK_NONE"
+    HARM_CATEGORY_HATE_SPEECH: "BLOCK_NONE"
+    HARM_CATEGORY_SEXUALLY_EXPLICIT: "BLOCK_NONE"
+    HARM_CATEGORY_DANGEROUS_CONTENT: "BLOCK_NONE"
+  # Native video support - no frame extraction needed
+  native_video: true

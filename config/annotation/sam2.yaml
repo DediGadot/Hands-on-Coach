@@ -1,0 +1,28 @@
+# SAM 2 (Segment Anything Model 2) Annotation Configuration (Placeholder)
+# Implementation: Phase 9 (Optional Enhancements)
+# Documentation: https://github.com/facebookresearch/sam2
+
+method: "sam2"
+highlight_style: "mask"
+colors:
+  step_1: "#FF0000"
+  step_2: "#00FF00"
+  step_3: "#0000FF"
+  step_4: "#FFFF00"
+  step_5: "#FF00FF"
+  default: "#FFFFFF"
+text_overlay: true
+text_position: "bottom"
+text_size: 24
+opacity: 0.5  # Lower opacity for masks
+output_path: "${output_dir}/annotated_video.mp4"
+
+# SAM 2-specific settings
+sam2:
+  model_size: "large"  # tiny, small, base, large, huge
+  # SageMaker deployment for production
+  use_sagemaker: false
+  sagemaker_endpoint: ""
+  # Temporal consistency settings
+  track_objects: true
+  smoothing_window: 3

@@ -1,0 +1,17 @@
+# Runway Gen-3 Video Generation Configuration (Placeholder)
+# Implementation: Phase 9 (Optional Enhancements)
+# Documentation: https://docs.runwayml.com/
+
+api: "runway"
+prompt: "A person demonstrating a step-by-step task"
+length: 30
+resolution: "720p"
+frame_rate: 24
+output_path: "${output_dir}/generated_video.mp4"
+api_key_env: "RUNWAY_API_KEY"
+
+# Runway-specific settings
+runway:
+  model: "gen3"
+  duration: 10
+  interpolation: true
