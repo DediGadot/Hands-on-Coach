@@ -15,36 +15,32 @@ dependencies = [
     "pydantic>=2.0.0",
     "pydantic-yaml>=1.0.0",
     "omegaconf>=2.3.0",
-
     # CLI Framework
     "typer>=0.9.0",
-
     # Logging
     "loguru>=0.7.0",
-
     # Video Generation APIs
     "lumaai>=0.2.0",
     "fal-client>=0.8.0",
-
     # VLM APIs
     "google-generativeai>=0.3.0",
     "anthropic>=0.18.0",
-
     # LLM APIs (for prompt engineering)
     "openai>=1.12.0",
-
     # Video Processing
     "opencv-python>=4.9.0",
     "moviepy>=1.0.3",
     "ffmpeg-python>=0.2.0",
-
     # Utilities
     "python-dotenv>=1.0.0",
     "httpx>=0.26.0",
-
     # Additional utilities
     "pillow>=10.0.0",
     "numpy>=1.24.0",
+    "mediapipe>=0.10.14",
+    "ultralytics>=8.3.0",
+    "scipy>=1.11.0",
+    "filterpy>=1.4.5",
 ]
 
 [project.optional-dependencies]

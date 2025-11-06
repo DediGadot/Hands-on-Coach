@@ -1,0 +1,58 @@
+# AR-Style Annotation Configuration
+# Optimized for CPU-only execution with hand tracking and object detection
+
+# Detection Settings
+use_mediapipe_hands: true
+mediapipe_confidence: 0.5
+max_num_hands: 2
+
+use_yolo_detection: true
+yolo_model_size: "nano"  # nano, small, medium (nano recommended for CPU)
+yolo_confidence_threshold: 0.5
+allowed_classes:
+  - person
+  - bicycle
+  - car
+  - bottle
+  - cup
+  - bowl
+  - scissors
+
+# Tracking Settings
+use_byte_track: true
+track_thresh: 0.5
+match_thresh: 0.8
+max_occlusion_frames: 10
+
+# Interpolation Settings
+interpolation_method: "spline"  # linear, spline, kalman
+smoothing_window: 5
+keyframe_threshold: 0.1
+
+# AR Rendering Settings
+overlay_style: "glowing_outline"  # glowing_outline, smooth_mask, animated
+animation_speed: 1.0
+glow_intensity: 0.7
+feather_radius: 5
+
+# Motion Trails
+show_motion_trails: true
+trail_length: 30
+
+# Semantic Colors (hex format)
+hand_color: "#00BFFF"        # Deep Sky Blue
+tool_color: "#00FF7F"        # Spring Green
+part_color: "#FF6347"        # Tomato Red
+motion_trail_color: "#FFD700" # Gold
+
+# Text Overlays
+text_font_size: 0.7
+text_color: "#FFFFFF"        # White
+text_bg_color: "#000000AA"   # Semi-transparent black
+
+# Performance
+process_every_n_frames: 1  # 1=all frames, 2=skip every other frame
+max_fps: 30
+
+# Output
+output_path: "output/annotated_ar.mp4"

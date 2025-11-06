@@ -40,6 +40,7 @@ from hands_on_coach.config_models import (
     VideoGenConfig,
     VLMConfig,
     AnnotationConfig,
+    ARAnnotationConfig,
     PipelineConfig,
 )
 
@@ -48,6 +49,7 @@ from hands_on_coach.video_generation.luma_client import LumaVideoGenerator
 from hands_on_coach.video_generation.fal_client import FalVideoGenerator
 from hands_on_coach.vlm_analysis.gemini_client import GeminiVLMAnalyzer
 from hands_on_coach.annotation.opencv_annotator import OpenCVAnnotator
+from hands_on_coach.annotation.ar_annotator import ARAnnotator
 from hands_on_coach.utils.log_config import setup_logger
 
 # Create Typer app
@@ -325,35 +327,40 @@ def annotate(
         "-o",
         help="Output annotated video file path",
     ),
-    method: str = typer.Option(
-        "opencv", "--method", "-m", help="Annotation method (opencv, sam2, roboflow)"
-    ),
-    highlight_style: str = typer.Option(
-        "bounding_box",
-        "--style",
-        "-s",
-        help="Highlight style (bounding_box, mask, outline)",
+    annotator_type: str = typer.Option(
+        "ar",
+        "--annotator-type", "-a",
+        help="Annotator type: 'ar' (new AR-style, default) or 'opencv' (legacy)"
     ),
     config_path: Optional[Path] = typer.Option(
         None, "--config", "-c", help="Path to YAML config file"
     ),
 ):
     """
-    Annotate video with color-coded highlights and instructions.
+    Annotate video with AR-style overlays and instructions.
 
-    This command adds visual overlays to the video showing where actions
-    are happening, synchronized with the instruction text.
+    The AR annotator provides smooth, professional-looking annotations with:
+    - Hand tracking (21 landmarks per hand via MediaPipe)
+    - Object detection and tracking (YOLO + ByteTrack)
+    - Glowing outlines and motion trails
+    - Single-pass rendering (4x faster than legacy)
 
-    Example:
+    Examples:
+        # Use AR annotator (default)
         $ uv run python -m hands_on_coach.cli annotate \\
-            --video bike_repair.mp4 \\
-            --instructions instructions.json \\
-            --output annotated.mp4 \\
-            --method opencv
+            bike_repair.mp4 instructions.json output.mp4
+
+        # Use legacy OpenCV annotator
+        $ uv run python -m hands_on_coach.cli annotate \\
+            bike_repair.mp4 instructions.json output.mp4 -a opencv
+
+        # With custom config
+        $ uv run python -m hands_on_coach.cli annotate \\
+            bike_repair.mp4 instructions.json output.mp4 -c config.yaml
     """
     # Setup logging
     setup_logger(log_level="INFO")
-    logger.info(f"🎨 Annotating video: {video}")
+    logger.info(f"🎨 Annotating video with {annotator_type} annotator: {video}")
 
     try:
         # Validate input files exist
@@ -369,56 +376,89 @@ def annotate(
             )
             raise typer.Exit(code=1)
 
-        # Load or create config
-        if config_path and config_path.exists():
-            logger.info(f"Loading config from: {config_path}")
-            cfg = OmegaConf.load(config_path)
-            config_dict = OmegaConf.to_container(cfg, resolve=True)
-        else:
-            config_dict = {
-                "method": method,
-                "highlight_style": highlight_style,
-                "colors": {
-                    "step_1": "#FF0000",
-                    "step_2": "#00FF00",
-                    "step_3": "#0000FF",
-                    "step_4": "#FFFF00",
-                    "step_5": "#FF00FF",
-                    "default": "#FFFFFF",
-                },
-                "text_overlay": True,
-                "text_position": "bottom",
-                "text_size": 24,
-                "opacity": 0.7,
-                "output_path": str(output),
-            }
+        # Load appropriate config and annotator
+        if annotator_type == "ar":
+            # AR Annotator (NEW)
+            if config_path and config_path.exists():
+                logger.info(f"Loading AR config from: {config_path}")
+                cfg = OmegaConf.load(config_path)
+                config_dict = OmegaConf.to_container(cfg, resolve=True)
+            else:
+                # Use defaults from ARAnnotationConfig
+                config_dict = {
+                    "use_mediapipe_hands": True,
+                    "use_yolo_detection": True,
+                    "use_byte_track": True,
+                    "yolo_model_size": "nano",
+                    "interpolation_method": "spline",
+                    "overlay_style": "glowing_outline",
+                    "show_motion_trails": True,
+                    "output_path": str(output),
+                }
 
-        # Validate with Pydantic
-        validated_config = AnnotationConfig(**config_dict)
-        logger.info(f"✓ Configuration validated")
+            # Validate with Pydantic
+            validated_config = ARAnnotationConfig(**config_dict)
+            logger.info("✓ AR Configuration validated")
+            logger.info(f"  - Hand tracking: {validated_config.use_mediapipe_hands}")
+            logger.info(f"  - Object detection: {validated_config.use_yolo_detection}")
+            logger.info(f"  - Interpolation: {validated_config.interpolation_method}")
+            logger.info(f"  - Overlay style: {validated_config.overlay_style}")
 
-        # Select annotator
-        if method == "opencv":
+            annotator = ARAnnotator(config_dict)
+
+        elif annotator_type == "opencv":
+            # OpenCV Annotator (LEGACY)
+            if config_path and config_path.exists():
+                logger.info(f"Loading OpenCV config from: {config_path}")
+                cfg = OmegaConf.load(config_path)
+                config_dict = OmegaConf.to_container(cfg, resolve=True)
+            else:
+                # Use OpenCV defaults
+                config_dict = {
+                    "method": "opencv",
+                    "highlight_style": "bounding_box",
+                    "colors": {
+                        "step_1": "#FF0000",
+                        "step_2": "#00FF00",
+                        "step_3": "#0000FF",
+                        "step_4": "#FFFF00",
+                        "step_5": "#FF00FF",
+                        "default": "#FFFFFF",
+                    },
+                    "text_overlay": True,
+                    "text_position": "bottom",
+                    "text_size": 24,
+                    "opacity": 0.7,
+                    "output_path": str(output),
+                }
+
+            # Validate with Pydantic
+            validated_config = AnnotationConfig(**config_dict)
+            logger.info("✓ OpenCV Configuration validated (legacy)")
+
             annotator = OpenCVAnnotator(config_dict)
-        elif method == "sam2":
-            logger.error("SAM2 annotator not yet implemented")
-            raise NotImplementedError(f"Annotator '{method}' not yet implemented")
-        elif method == "roboflow":
-            logger.error("Roboflow annotator not yet implemented")
-            raise NotImplementedError(f"Annotator '{method}' not yet implemented")
+
         else:
-            logger.error(f"Unknown annotation method: {method}")
+            logger.error(f"Unknown annotator type: {annotator_type}")
+            typer.echo(
+                f"❌ Error: annotator_type must be 'ar' or 'opencv', got '{annotator_type}'",
+                err=True
+            )
             raise typer.Exit(code=1)
 
         # Annotate video
-        logger.info(f"Starting video annotation with {method.upper()}...")
-        annotated_path = annotator.annotate(video, instructions)
+        logger.info(f"Starting video annotation with {annotator_type.upper()}...")
+        annotated_path = annotator.annotate(video, instructions, output)
 
         # Success
         logger.info(f"✅ Annotation complete!")
         typer.echo(f"\n🎬 Annotated video: {annotated_path}")
-        typer.echo(f"   Highlight style: {highlight_style}")
-        typer.echo(f"   Text overlay: Enabled")
+        if annotator_type == "ar":
+            typer.echo(f"   Annotator: AR (hand tracking + object detection)")
+            typer.echo(f"   Features: Glowing outlines, motion trails, smooth interpolation")
+        else:
+            typer.echo(f"   Annotator: OpenCV (legacy)")
+            typer.echo(f"   Features: Bounding boxes, text overlays")
 
     except FileNotFoundError as e:
         logger.error(f"File not found: {e}")
@@ -546,18 +586,31 @@ def pipeline(
 
             annotation_config = OmegaConf.to_container(cfg.annotation, resolve=True)
 
-            if cfg.annotation.method == "opencv":
+            # Determine annotator type (default to "ar" if not specified)
+            annotator_type = annotation_config.get("method", "ar")
+            logger.info(f"Using {annotator_type.upper()} annotator")
+
+            if annotator_type == "ar":
+                # AR Annotator (NEW)
+                annotator = ARAnnotator(annotation_config)
+                logger.info("  - Hand tracking enabled")
+                logger.info("  - Object detection enabled")
+                logger.info("  - Smooth interpolation enabled")
+            elif annotator_type == "opencv":
+                # OpenCV Annotator (LEGACY)
                 annotator = OpenCVAnnotator(annotation_config)
+                logger.info("  - Legacy OpenCV annotator")
             else:
                 logger.error(
-                    f"Annotator '{cfg.annotation.method}' not implemented"
+                    f"Annotator '{annotator_type}' not implemented"
                 )
                 raise NotImplementedError(
-                    f"Annotator '{cfg.annotation.method}' not implemented"
+                    f"Annotator '{annotator_type}' not implemented"
                 )
 
             instructions_path = Path(vlm_config["output_path"])
-            annotated_path = annotator.annotate(video_path, instructions_path)
+            output_path = Path(annotation_config.get("output_path", "output/annotated_video.mp4"))
+            annotated_path = annotator.annotate(video_path, instructions_path, output_path)
             logger.info(f"✅ Stage 3 complete: {annotated_path}")
 
             # ============================================================
@@ -578,7 +631,7 @@ def pipeline(
             typer.echo(f"   - Instructions generated: {len(instructions)}")
             typer.echo(f"   - Video provider: {cfg.video_gen.api}")
             typer.echo(f"   - VLM provider: {cfg.vlm.api}")
-            typer.echo(f"   - Annotation method: {cfg.annotation.method}")
+            typer.echo(f"   - Annotation method: {annotator_type}")
 
     except FileNotFoundError as e:
         logger.error(f"Configuration file not found: {e}")

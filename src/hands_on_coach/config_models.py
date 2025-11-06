@@ -256,6 +256,268 @@ class AnnotationConfig(BaseModel):
         return v
 
 
+class ARAnnotationConfig(BaseModel):
+    """
+    AR-style annotation configuration.
+
+    Configures the new annotation pipeline with MediaPipe hands,
+    YOLO detection, ByteTrack tracking, interpolation, and AR rendering.
+
+    Attributes:
+        # Detection Settings
+        use_mediapipe_hands: Enable MediaPipe hand tracking
+        mediapipe_confidence: MediaPipe detection confidence threshold
+        use_yolo_detection: Enable YOLO object detection
+        yolo_model_size: YOLO model size (nano, small, medium)
+        yolo_confidence_threshold: YOLO detection confidence threshold
+        allowed_classes: COCO classes to detect
+
+        # Tracking Settings
+        use_byte_track: Enable ByteTrack multi-object tracking
+        track_thresh: ByteTrack high confidence threshold
+        match_thresh: ByteTrack IoU matching threshold
+        max_occlusion_frames: Max frames to keep track during occlusion
+
+        # Interpolation Settings
+        interpolation_method: Interpolation method (linear, spline, kalman)
+        smoothing_window: Temporal smoothing window size
+        keyframe_threshold: Min change for keyframe detection
+
+        # AR Rendering Settings
+        overlay_style: AR overlay style
+        animation_speed: Animation speed multiplier
+        glow_intensity: Glow effect intensity
+        feather_radius: Gaussian blur radius for feathered edges
+        show_motion_trails: Show object motion trails
+        trail_length: Motion trail length in frames
+
+        # Semantic Colors
+        hand_color: Hand highlight color (hex)
+        tool_color: Tool highlight color (hex)
+        part_color: Part highlight color (hex)
+        motion_trail_color: Motion trail color (hex)
+
+        # Text Overlay Settings
+        text_font_size: Text font size multiplier
+        text_color: Text color (hex)
+        text_bg_color: Text background color with alpha (hex)
+
+        # Performance Settings
+        process_every_n_frames: Process every Nth frame
+        max_fps: Maximum output FPS
+        output_path: Path to save annotated video
+    """
+
+    # Detection Settings
+    use_mediapipe_hands: bool = Field(
+        default=True,
+        description="Enable MediaPipe hand tracking"
+    )
+    mediapipe_confidence: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description="MediaPipe detection confidence threshold"
+    )
+
+    use_yolo_detection: bool = Field(
+        default=True,
+        description="Enable YOLO object detection"
+    )
+    yolo_model_size: str = Field(
+        default="nano",
+        description="YOLO model size: nano, small, medium"
+    )
+    yolo_confidence_threshold: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description="YOLO detection confidence threshold"
+    )
+    allowed_classes: List[str] = Field(
+        default_factory=lambda: [
+            "person", "bicycle", "car", "motorcycle",
+            "bottle", "cup", "bowl", "scissors"
+        ],
+        description="COCO classes to detect"
+    )
+
+    # Tracking Settings
+    use_byte_track: bool = Field(
+        default=True,
+        description="Enable ByteTrack multi-object tracking"
+    )
+    track_thresh: float = Field(
+        default=0.5,
+        description="ByteTrack high confidence threshold"
+    )
+    match_thresh: float = Field(
+        default=0.8,
+        description="ByteTrack IoU matching threshold"
+    )
+    max_occlusion_frames: int = Field(
+        default=10,
+        description="Max frames to keep track during occlusion"
+    )
+
+    # Interpolation Settings
+    interpolation_method: str = Field(
+        default="spline",
+        description="Interpolation method: linear, spline, kalman"
+    )
+    smoothing_window: int = Field(
+        default=5,
+        ge=1,
+        le=30,
+        description="Temporal smoothing window size"
+    )
+    keyframe_threshold: float = Field(
+        default=0.1,
+        ge=0.0,
+        le=1.0,
+        description="Min change for keyframe detection"
+    )
+
+    # AR Rendering Settings
+    overlay_style: str = Field(
+        default="glowing_outline",
+        description="AR overlay style: glowing_outline, smooth_mask, animated"
+    )
+    animation_speed: float = Field(
+        default=1.0,
+        ge=0.1,
+        le=5.0,
+        description="Animation speed multiplier"
+    )
+    glow_intensity: float = Field(
+        default=0.7,
+        ge=0.0,
+        le=1.0,
+        description="Glow effect intensity"
+    )
+    feather_radius: int = Field(
+        default=5,
+        ge=0,
+        le=20,
+        description="Gaussian blur radius for feathered edges"
+    )
+    show_motion_trails: bool = Field(
+        default=True,
+        description="Show object motion trails"
+    )
+    trail_length: int = Field(
+        default=30,
+        ge=5,
+        le=100,
+        description="Motion trail length in frames"
+    )
+
+    # Semantic Colors
+    hand_color: str = Field(
+        default="#00BFFF",
+        description="Hand highlight color (Deep Sky Blue)"
+    )
+    tool_color: str = Field(
+        default="#00FF7F",
+        description="Tool highlight color (Spring Green)"
+    )
+    part_color: str = Field(
+        default="#FF6347",
+        description="Part highlight color (Tomato Red)"
+    )
+    motion_trail_color: str = Field(
+        default="#FFD700",
+        description="Motion trail color (Gold)"
+    )
+
+    # Text Overlay Settings
+    text_font_size: float = Field(
+        default=0.7,
+        ge=0.3,
+        le=2.0,
+        description="Text font size multiplier"
+    )
+    text_color: str = Field(
+        default="#FFFFFF",
+        description="Text color (White)"
+    )
+    text_bg_color: Optional[str] = Field(
+        default="#000000AA",
+        description="Text background color with alpha (Semi-transparent Black)"
+    )
+
+    # Performance Settings
+    process_every_n_frames: int = Field(
+        default=1,
+        ge=1,
+        le=5,
+        description="Process every Nth frame (1=all frames, 2=half speed)"
+    )
+    max_fps: int = Field(
+        default=30,
+        ge=10,
+        le=60,
+        description="Maximum output FPS"
+    )
+    output_path: str = Field(
+        default="output/ar_annotated_video.mp4",
+        description="Path to save annotated video"
+    )
+
+    @field_validator("yolo_model_size")
+    @classmethod
+    def validate_model_size(cls, v: str) -> str:
+        """Validate YOLO model size."""
+        allowed = ["nano", "small", "medium"]
+        if v not in allowed:
+            raise ValueError(f"Model size must be one of {allowed}")
+        return v
+
+    @field_validator("interpolation_method")
+    @classmethod
+    def validate_interpolation(cls, v: str) -> str:
+        """Validate interpolation method."""
+        allowed = ["linear", "spline", "kalman"]
+        if v not in allowed:
+            raise ValueError(f"Interpolation method must be one of {allowed}")
+        return v
+
+    @field_validator("overlay_style")
+    @classmethod
+    def validate_overlay_style(cls, v: str) -> str:
+        """Validate overlay style."""
+        allowed = ["glowing_outline", "smooth_mask", "animated"]
+        if v not in allowed:
+            raise ValueError(f"Overlay style must be one of {allowed}")
+        return v
+
+    @field_validator("hand_color", "tool_color", "part_color", "motion_trail_color", "text_color")
+    @classmethod
+    def validate_hex_color(cls, v: str) -> str:
+        """Validate hex color format."""
+        import re
+        hex_pattern = re.compile(r'^#[0-9A-Fa-f]{6}$')
+        if not hex_pattern.match(v):
+            raise ValueError(
+                f"Invalid hex color: {v}. Must be in format #RRGGBB (e.g., #FF0000)"
+            )
+        return v
+
+    @field_validator("text_bg_color")
+    @classmethod
+    def validate_hex_color_alpha(cls, v: Optional[str]) -> Optional[str]:
+        """Validate hex color with optional alpha."""
+        if v is None:
+            return v
+        import re
+        hex_pattern = re.compile(r'^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$')
+        if not hex_pattern.match(v):
+            raise ValueError(
+                f"Invalid hex color: {v}. Must be in format #RRGGBB or #RRGGBBAA"
+            )
+        return v
+
+
 class UseCaseConfig(BaseModel):
     """
     Metadata for specific use case.
@@ -497,6 +759,64 @@ if __name__ == "__main__":
         pass  # Expected
     except Exception as e:
         all_validation_failures.append(f"PipelineConfig invalid video_gen: Unexpected error: {e}")
+
+    # Test 11: Valid ARAnnotationConfig
+    total_tests += 1
+    try:
+        config = ARAnnotationConfig(
+            use_mediapipe_hands=True,
+            use_yolo_detection=True,
+            yolo_model_size="nano",
+            interpolation_method="spline",
+            overlay_style="glowing_outline"
+        )
+        dumped = config.model_dump()
+        if dumped["yolo_model_size"] != "nano":
+            all_validation_failures.append(f"ARAnnotationConfig: Expected yolo_model_size='nano', got {dumped['yolo_model_size']}")
+        if dumped["interpolation_method"] != "spline":
+            all_validation_failures.append(f"ARAnnotationConfig: Expected interpolation_method='spline'")
+    except Exception as e:
+        all_validation_failures.append(f"ARAnnotationConfig valid: {e}")
+
+    # Test 12: Invalid ARAnnotationConfig (invalid model size)
+    total_tests += 1
+    try:
+        ARAnnotationConfig(yolo_model_size="large")  # Invalid
+        all_validation_failures.append("ARAnnotationConfig invalid model: Should have raised ValidationError")
+    except ValidationError:
+        pass  # Expected
+    except Exception as e:
+        all_validation_failures.append(f"ARAnnotationConfig invalid model: Unexpected error: {e}")
+
+    # Test 13: Invalid ARAnnotationConfig (invalid hex color)
+    total_tests += 1
+    try:
+        ARAnnotationConfig(hand_color="blue")  # Invalid hex format
+        all_validation_failures.append("ARAnnotationConfig invalid color: Should have raised ValidationError")
+    except ValidationError:
+        pass  # Expected
+    except Exception as e:
+        all_validation_failures.append(f"ARAnnotationConfig invalid color: Unexpected error: {e}")
+
+    # Test 14: Valid ARAnnotationConfig (hex color with alpha)
+    total_tests += 1
+    try:
+        config = ARAnnotationConfig(text_bg_color="#000000AA")
+        dumped = config.model_dump()
+        if dumped["text_bg_color"] != "#000000AA":
+            all_validation_failures.append("ARAnnotationConfig: Hex color with alpha not preserved")
+    except Exception as e:
+        all_validation_failures.append(f"ARAnnotationConfig hex alpha: {e}")
+
+    # Test 15: Invalid ARAnnotationConfig (invalid interpolation method)
+    total_tests += 1
+    try:
+        ARAnnotationConfig(interpolation_method="cubic")  # Invalid
+        all_validation_failures.append("ARAnnotationConfig invalid interpolation: Should have raised ValidationError")
+    except ValidationError:
+        pass  # Expected
+    except Exception as e:
+        all_validation_failures.append(f"ARAnnotationConfig invalid interpolation: Unexpected error: {e}")
 
     # Final validation result
     if all_validation_failures:

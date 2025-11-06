@@ -1,0 +1,75 @@
+# Full Pipeline with AR Annotation
+# Example: Bicycle repair with AR-style hand tracking and object detection
+
+use_case:
+  name: "bike_repair_ar"
+  category: "repair"
+  description: "Bicycle chain repair with AR annotation"
+  expected_duration: 35
+
+video_gen:
+  api: "luma"
+  prompt: "POV: Hands performing bicycle chain maintenance step by step, showing hands clearly manipulating tools and chain"
+  length: 35
+  resolution: "1080p"
+  frame_rate: 24
+  pov: "first-person"
+  use_llm_prompts: true
+  camera_motion: "slow zoom on hands"
+  lighting: "natural workshop lighting"
+  mood: "focused and methodical"
+  output_path: "output/bike_repair_video.mp4"
+  api_key_env: "LUMA_API_KEY"
+
+vlm:
+  api: "gemini"
+  model: "gemini-2.0-flash-exp"
+  analysis_frame_rate: 1
+  instruction_format: "per_second"
+  include_regions: false  # AR doesn't need VLM regions - uses detection
+  output_path: "output/bike_repair_instructions.json"
+  api_key_env: "GEMINI_API_KEY"
+
+annotation:
+  method: "ar"  # Use AR annotator (not opencv)
+
+  # Detection
+  use_mediapipe_hands: true
+  mediapipe_confidence: 0.5
+  max_num_hands: 2
+
+  use_yolo_detection: true
+  yolo_model_size: "nano"
+  yolo_confidence_threshold: 0.5
+  allowed_classes:
+    - person
+    - bicycle
+    - bottle
+    - scissors
+    - cup
+
+  # Tracking
+  use_byte_track: true
+  track_thresh: 0.5
+  match_thresh: 0.8
+
+  # Interpolation
+  interpolation_method: "spline"
+  smoothing_window: 5
+
+  # AR Rendering
+  overlay_style: "glowing_outline"
+  glow_intensity: 0.7
+  show_motion_trails: true
+  trail_length: 30
+
+  # Colors
+  hand_color: "#00BFFF"
+  tool_color: "#00FF7F"
+  part_color: "#FF6347"
+  motion_trail_color: "#FFD700"
+  text_color: "#FFFFFF"
+  text_bg_color: "#000000AA"
+
+  # Output
+  output_path: "output/bike_repair_annotated_ar.mp4"
